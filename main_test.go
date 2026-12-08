@@ -20,3 +20,11 @@ func TestRoot(t *testing.T) {
 		t.Fatalf("unexpected response: %d %q", rec.Code, rec.Body.String())
 	}
 }
+
+func TestCleanup(t *testing.T) {
+	rec := httptest.NewRecorder()
+	newMux().ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/cleanup", nil))
+	if rec.Code != http.StatusNoContent {
+		t.Fatalf("POST /cleanup = %d, want %d", rec.Code, http.StatusNoContent)
+	}
+}
