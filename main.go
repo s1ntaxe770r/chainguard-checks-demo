@@ -19,6 +19,10 @@ func newMux() *http.ServeMux {
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, greet(r.URL.Query().Get("name")))
 	})
+	mux.HandleFunc("POST /cleanup", func(w http.ResponseWriter, r *http.Request) {
+		log.Print("cleanup requested")
+		w.WriteHeader(http.StatusNoContent)
+	})
 	return mux
 }
 

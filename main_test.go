@@ -13,6 +13,14 @@ func TestGreet(t *testing.T) {
 	}
 }
 
+func TestCleanup(t *testing.T) {
+	rec := httptest.NewRecorder()
+	newMux().ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/cleanup", nil))
+	if rec.Code != http.StatusNoContent {
+		t.Fatalf("POST /cleanup = %d, want %d", rec.Code, http.StatusNoContent)
+	}
+}
+
 func TestRoot(t *testing.T) {
 	rec := httptest.NewRecorder()
 	newMux().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/?name=devops", nil))
