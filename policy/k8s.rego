@@ -31,3 +31,16 @@ deny contains msg if {
 	not pod_spec.securityContext.runAsNonRoot
 	msg := sprintf("%s/%s: pod must set securityContext.runAsNonRoot", [input.kind, input.metadata.name])
 }
+
+allowed_registries := ["cgr.dev/chainguard/", "ghcr.io/everythingdevops/"]
+
+deny contains msg if {
+	some c in pod_spec.containers
+	not trusted(c.image)
+	msg := sprintf("%s/%s: image %q is not from a trusted registry (cgr.dev/chainguard, ghcr.io/everythingdevops)", [input.kind, input.metadata.name, c.image])
+}
+
+trusted(image) if {
+	some prefix in allowed_registries
+	startswith(image, prefix)
+}

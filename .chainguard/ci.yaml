@@ -19,5 +19,5 @@ checks:
       egress: [proxy.golang.org, sum.golang.org]
 
   k8s-policy:
-    description: Kubernetes policy (limits, pinned tags, non-root)
+    description: Kubernetes policy (trusted registries, limits, pinned tags, non-root)
     cmd: conftest test --policy policy/ deploy/
