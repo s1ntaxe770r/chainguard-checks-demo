@@ -18,7 +18,7 @@ spec:
             runAsUser: 65532
           containers:
             - name: cleanup
-              image: cgr.dev/chainguard/curl:latest
+              image: cgr.dev/chainguard/curl@sha256:e71cb1ca1c80357397c1d4752521f0961b624f49e1e4b1375333ced458f55b90
               args: ["-fsS", "-X", "POST", "http://hello/cleanup"]
               securityContext:
                 readOnlyRootFilesystem: true
