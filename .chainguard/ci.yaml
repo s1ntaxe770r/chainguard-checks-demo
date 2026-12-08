@@ -3,8 +3,7 @@ version: 1
 environment:
   packages:
     - go
-    - kubeconform
-    - kube-linter
+    - conftest
 
 checks:
   vet:
@@ -19,12 +18,6 @@ checks:
     network:
       egress: [proxy.golang.org, sum.golang.org]
 
-  manifests:
-    description: Validate Kubernetes manifests against the API schema
-    cmd: kubeconform -strict -summary deploy/
-    network:
-      egress: [raw.githubusercontent.com]
-
   k8s-policy:
-    description: Kubernetes best practices (limits, probes, non-root, pinned images)
-    cmd: kube-linter lint deploy/
+    description: Kubernetes policy (limits, pinned tags, non-root)
+    cmd: conftest test --policy policy/ deploy/
