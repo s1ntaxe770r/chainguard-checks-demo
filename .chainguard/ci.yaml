@@ -1,0 +1,30 @@
+version: 1
+
+environment:
+  packages:
+    - go
+    - kubeconform
+    - kube-linter
+
+checks:
+  vet:
+    description: go vet
+    cmd: go vet ./...
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  test:
+    description: Unit tests
+    cmd: go test ./...
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  manifests:
+    description: Validate Kubernetes manifests against the API schema
+    cmd: kubeconform -strict -summary deploy/
+    network:
+      egress: [raw.githubusercontent.com]
+
+  k8s-policy:
+    description: Kubernetes best practices (limits, probes, non-root, pinned images)
+    cmd: kube-linter lint deploy/
